@@ -1,1 +1,5 @@
 .vercel
+.vercel-token
+deploy_*.py
+check_*.py
+deploy.sh
