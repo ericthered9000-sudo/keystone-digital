@@ -94,8 +94,8 @@
     <section class="bg-gradient-to-br from-keystone-50 to-white py-12 md:py-20">
         <div class="max-w-4xl mx-auto px-4 text-center">
             <h1 class="text-3xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6">Privacy Policy</h1>
-            <p class="text-xl text-gray-600 mb-2">Decision Tarot &amp; HomeBeacon</p>
-            <p class="text-gray-500">Last Updated: June 4, 2026</p>
+            <p class="text-xl text-gray-600 mb-2">Decision Tarot, HomeBeacon &amp; FamilyShift</p>
+            <p class="text-gray-500">Last Updated: October 28, 2026</p>
         </div>
     </section>
 
@@ -116,17 +116,18 @@
                 <li><strong>Preferences:</strong> App settings and preferences are stored locally.</li>
             </ul>
 
-            <h3 class="text-xl font-semibold text-gray-800">2.2 Payment Information</h3>
+            <h3 class="text-xl font-semibold text-gray-800">2.2 Payments &amp; Advertising (starting v5.1.0)</h3>
             <ul class="text-gray-700">
-                <li><strong>RevenueCat:</strong> We use RevenueCat to process premium subscriptions. When you purchase a subscription, RevenueCat collects minimal transaction data (purchase history, subscription status) on behalf of Google.</li>
-                <li><strong>No Direct Payment Data:</strong> We do not collect, store, or process credit card numbers, bank accounts, or other payment credentials directly.</li>
+                <li><strong>Google Play Billing:</strong> In-app purchases are processed entirely through Google Play Billing. We do not collect, store, or process credit card numbers, bank accounts, or other payment credentials directly.</li>
+                <li><strong>Google AdMob (Advertising):</strong> Starting with version 5.1.0, Decision Tarot's free tier displays banner advertisements served by Google AdMob. To deliver ads, AdMob and its partners may collect: device identifiers, approximate location (coarse, non-GPS), app interaction data, and diagnostic information. Users in the EEA, UK, and applicable US states are shown a consent form before ads load and may withdraw consent at any time via device settings or by upgrading to Premium, which removes all ads. Google's privacy policy: <a href="https://policies.google.com/privacy" target="_blank" class="text-keystone-600 hover:underline">policies.google.com/privacy</a>; ad personalization opt-outs at <a href="https://adssettings.google.com" target="_blank" class="text-keystone-600 hover:underline">adssettings.google.com</a>.</li>
+                <li><strong>AI Reading Generation (Premium feature):</strong> When you request an AI-written reading, your question text and the drawn cards' public meanings are sent to our server, which calls a large language model (Groq) to write your personalized reading. This text is used only to produce your reading — it is not used to train models, not combined with other data, and not retained beyond the request. Standard (template) readings are generated entirely on your device with no network call. Groq's privacy policy: <a href="https://groq.com/privacy-policy/" target="_blank" class="text-keystone-600 hover:underline">groq.com/privacy-policy</a>.</li>
             </ul>
 
-            <h3 class="text-xl font-semibold text-gray-800">2.3 No Tracking or Advertising</h3>
+            <h3 class="text-xl font-semibold text-gray-800">2.3 Analytics &amp; Advertising Data</h3>
             <ul class="text-gray-700">
-                <li>We do not use analytics, tracking, or advertising services.</li>
-                <li>We do not collect personal identifiers (names, emails, phone numbers) for account creation.</li>
-                <li>We do not share any data with third parties for marketing or advertising purposes.</li>
+                <li>Decision Tarot serves ads through Google AdMob (see §2.2) — advertising data is collected by Google as the ad platform, not by us; we do not sell ad data and have no access to your ad profile.</li>
+                <li>We do not use analytics or tracking SDKs beyond the advertising SDK described above.</li>
+                <li>We do not collect personal identifiers (names, emails, phone numbers) for account creation in Decision Tarot.</li>
             </ul>
 
             <h2 class="text-2xl font-bold text-gray-900">3. How We Use Your Information</h2>
@@ -134,7 +135,7 @@
             <ul class="text-gray-700">
                 <li>Provide the core tarot reading functionality</li>
                 <li>Store your reading history for your convenience</li>
-                <li>Process and manage premium subscriptions via RevenueCat</li>
+                <li>Process and manage premium purchases via Google Play Billing</li>
                 <li>Maintain and improve the app</li>
             </ul>
 
@@ -142,7 +143,7 @@
             <ul class="text-gray-700">
                 <li><strong>Local Storage:</strong> All reading history is stored on your device. We implement reasonable security measures to protect data stored locally.</li>
                 <li><strong>No Cloud Storage:</strong> We do not store any user data in the cloud. All data remains on your device.</li>
-                <li><strong>RevenueCat Security:</strong> Payment data handled by RevenueCat is secured according to their privacy policy and complies with PCI-DSS standards.</li>
+                <li><strong>Purchase Data Security:</strong> Purchase transactions are handled and secured by Google Play Billing according to Google's security standards.</li>
             </ul>
 
             <h2 class="text-2xl font-bold text-gray-900">5. Data Deletion</h2>
@@ -155,7 +156,7 @@
             </ul>
 
             <h3 class="text-xl font-semibold text-gray-800">5.2 Subscription Data</h3>
-            <p class="text-gray-700">Subscription and purchase records are managed by RevenueCat. To request deletion of subscription-related data, please contact RevenueCat directly or contact us for assistance.</p>
+            <p class="text-gray-700">Subscription and purchase records are managed by Google Play Billing as part of your Google account's purchase history. To manage or delete purchase records, use your Google Play account settings, or contact us for assistance.</p>
 
             <h2 class="text-2xl font-bold text-gray-900">6. Children's Privacy</h2>
             <p class="text-gray-700">Decision Tarot is not intended for children under the age of 13. We do not knowingly collect personal information from children.</p>
@@ -208,10 +209,65 @@
             <h3 class="text-xl font-semibold text-gray-800">7.6 Children&apos;s Privacy</h3>
             <p class="text-gray-700">HomeBeacon is designed for adults caring for aging parents and other adult family members. It is not intended for children under 13, and we do not knowingly collect data from children.</p>
 
-            <h2 class="text-2xl font-bold text-gray-900">8. Changes to This Policy</h2>
+            <h2 class="text-2xl font-bold text-gray-900">8. FamilyShift</h2>
+
+            <p class="text-gray-700">The following sections apply specifically to FamilyShift, our family caregiving coordination app that helps families manage care for their loved ones through shared calendars, medication tracking, task management, care journals, and expense tracking.</p>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.1 Information FamilyShift Collects</h3>
+            <ul class="text-gray-700">
+                <li><strong>Account Information:</strong> When you create an account, we collect your email address and a password (stored securely via hashing).</li>
+                <li><strong>Profile Information:</strong> You may provide a display name and your role in the family care team (e.g., &quot;spouse,&quot; &quot;son,&quot; &quot;caregiver&quot;).</li>
+                <li><strong>Family Connection Data:</strong> Invite codes and family connections that link family members to a shared care circle.</li>
+                <li><strong>Calendar &amp; Appointment Data:</strong> Doctor appointments, visits, and reminders you create in the shared calendar.</li>
+                <li><strong>Medication Data:</strong> Medication names, dosages, schedules, and times. Tracking when medications are taken or skipped.</li>
+                <li><strong>Task Management Data:</strong> Caregiving tasks assigned to family members with completion status.</li>
+                <li><strong>Care Journal Entries:</strong> Notes and observations shared by family members about their loved one's care.</li>
+                <li><strong>Expense Tracking Data:</strong> Care-related expenses logged by family members, including amounts and descriptions.</li>
+                <li><strong>Push Notification Tokens:</strong> Expo push notification tokens to send you reminders about appointments, medications, and tasks.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.2 How FamilyShift Uses Your Information</h3>
+            <p class="text-gray-700">We use collected data solely to:</p>
+            <ul class="text-gray-700">
+                <li>Provide shared calendar and appointment reminders for your family care team</li>
+                <li>Send medication reminders at scheduled times</li>
+                <li>Enable task assignment and tracking among family members</li>
+                <li>Store and share care journal entries within your family group</li>
+                <li>Track and summarize care-related expenses</li>
+                <li>Send push notifications for upcoming appointments, medication times, and task reminders</li>
+                <li>Improve the app and fix issues</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.3 Data Sharing</h3>
+            <ul class="text-gray-700">
+                <li>Calendar events, medications, tasks, journal entries, and expenses are shared ONLY with family members in your connected care circle.</li>
+                <li>We never sell your data.</li>
+                <li>We do not share data with advertisers (no ads exist in FamilyShift).</li>
+                <li>Aggregated, anonymized data may be used for improving our services.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.4 Data Storage &amp; Security</h3>
+            <ul class="text-gray-700">
+                <li>All data is stored securely on Railway (our cloud hosting provider) using encrypted connections.</li>
+                <li>Passwords are hashed and salted before storage.</li>
+                <li>All communication between the app and our servers is encrypted via HTTPS.</li>
+                <li>Payment processing is handled by Google Play Billing — we do not store your credit card information.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.5 Data Retention &amp; Deletion</h3>
+            <ul class="text-gray-700">
+                <li>Your data is retained while your account is active.</li>
+                <li>You can delete your account at any time through app settings, which removes all associated data from our servers.</li>
+                <li>Uninstalling the app does not delete server-side data — account deletion is required for complete removal.</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800">8.6 Children&apos;s Privacy</h3>
+            <p class="text-gray-700">FamilyShift is designed for adults coordinating care for family members. It is not intended for children under 13, and we do not knowingly collect data from children.</p>
+
+            <h2 class="text-2xl font-bold text-gray-900">10. Changes to This Policy</h2>
             <p class="text-gray-700">We may update this Privacy Policy from time to time. If we make material changes, we will update the "Last Updated" date and notify users through the app.</p>
 
-            <h2 class="text-2xl font-bold text-gray-900">9. Contact Us</h2>
+            <h2 class="text-2xl font-bold text-gray-900">11. Contact Us</h2>
             <p class="text-gray-700">If you have questions about this Privacy Policy, please contact the developer:</p>
             <p class="text-gray-700"><strong>Email:</strong> <a href="mailto:support@keystonedigitalcorp.com" class="text-keystone-600 hover:underline">support@keystonedigitalcorp.com</a></p>
             <p class="text-gray-700"><strong>Keystone Digital LLC</strong><br>Princeton, Kentucky</p>
