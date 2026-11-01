@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Authorization Callback — Keystone Digital LLC</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; color: #333; }
+  .card { background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  h1 { color: #4f46e5; font-size: 1.4rem; }
+  code { background: #eef2ff; padding: 8px; display: block; border-radius: 6px; margin: 10px 0; word-break: break-all; font-size: .85rem; }
+  .ok { color: #16a34a; font-weight: 600; }
+  .err { color: #dc2626; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>TikTok Authorization</h1>
+  <p id="status">Reading authorization response…</p>
+  <p id="detail"></p>
+  <p style="margin-top:16px;color:#6b7280">Copy the value above back into the setup terminal. You can close this page after.</p>
+</div>
+<script>
+  const p = new URLSearchParams(location.search);
+  const status = document.getElementById('status');
+  const detail = document.getElementById('detail');
+  if (p.get('code')) {
+    status.textContent = '✅ Authorization code received.';
+    status.className = 'ok';
+    detail.innerHTML = 'Code: <code>' + p.get('code') + '</code>';
+  } else if (p.get('error')) {
+    status.textContent = '❌ Authorization failed: ' + p.get('error');
+    status.className = 'err';
+    if (p.get('error_description')) detail.innerHTML = 'Description: <code>' + p.get('error_description') + '</code>';
+  } else {
+    status.textContent = '⚠️ No authorization parameters found.';
+    status.className = 'err';
+  }
+</script>
+</body>
+</html>
