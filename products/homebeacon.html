@@ -495,5 +495,16 @@
             </div>
         </div>
     </footer>
+    <!-- HomeBeacon print QR attribution: ?src=... -> Play Store utm params -->
+    <script>
+    (function () {
+        var src = new URLSearchParams(window.location.search).get('src');
+        if (!src) return;
+        var suffix = '&utm_source=' + encodeURIComponent(src) + '&utm_medium=print_ads';
+        document.querySelectorAll('a[href*="play.google.com/store/apps/details?id=com.homebeacon.app"]').forEach(function (a) {
+            if (a.href.indexOf('utm_medium=print_ads') === -1) { a.href += suffix; }
+        });
+    })();
+    </script>
 </body>
 </html>
