@@ -114,8 +114,8 @@
                     <a href="https://play.google.com/store/apps/details?id=com.homebeacon.app" class="bg-keystone-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-keystone-700 transition">
                         Get it on Google Play
                     </a>
-                    <a href="https://frontend-six-blond-57.vercel.app" class="border-2 border-keystone-600 text-keystone-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-keystone-600 hover:text-white transition">
-                        Open Web App
+                    <a href="#ios-waitlist" class="border-2 border-keystone-600 text-keystone-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-keystone-600 hover:text-white transition">
+                        iPhone? Notify Me
                     </a>
                 </div>
                 <p class="text-sm text-gray-500 mt-4">Now live on Google Play • Free tier available</p>
@@ -273,7 +273,7 @@
                 <div class="bg-gray-50 rounded-xl p-6">
                     <div class="text-3xl mb-3">📱</div>
                     <h3 class="text-lg font-bold text-gray-900 mb-2">Cross-Platform</h3>
-                    <p class="text-gray-600">Android now, iOS coming soon</p>
+                    <p class="text-gray-600">Android now on Google Play. <a href="#ios-waitlist" class="text-keystone-600 font-semibold hover:underline">iPhone? Join the iOS waitlist &rarr;</a></p>
                 </div>
             </div>
         </div>
@@ -357,7 +357,7 @@
                             <span>Priority support</span>
                         </li>
                     </ul>
-                    <a href="https://frontend-six-blond-57.vercel.app" class="block text-center bg-white text-keystone-600 px-6 py-3 rounded-lg font-semibold hover:bg-keystone-50 transition">
+                    <a href="https://play.google.com/store/apps/details?id=com.homebeacon.app" class="block text-center bg-white text-keystone-600 px-6 py-3 rounded-lg font-semibold hover:bg-keystone-50 transition">
                         Start Free Trial
                     </a>
                 </div>
@@ -394,8 +394,8 @@
                             <span class="text-gray-700">Phone support</span>
                         </li>
                     </ul>
-                    <a href="https://frontend-six-blond-57.vercel.app" class="block text-center bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
-                        Start Free Trial
+                    <a href="https://play.google.com/store/apps/details?id=com.homebeacon.app" class="block text-center bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-200 transition">
+                        Start Free Trial on Google Play
                     </a>
                 </div>
             </div>
@@ -445,7 +445,8 @@
                 <div class="bg-gray-50 rounded-xl p-6">
                     <h3 class="text-lg font-bold text-gray-900 mb-3">Is there an iOS app?</h3>
                     <p class="text-gray-700">
-                        Android is available now. iOS is in development — we're building it right. Join our email list to be notified when it launches.
+                        Android is available now. iOS is in development — we're building it right.
+                        <a href="#ios-waitlist" class="text-keystone-600 font-semibold hover:underline">Join the iOS waitlist and we'll email you at launch.</a>
                     </p>
                 </div>
                 <div class="bg-gray-50 rounded-xl p-6">
@@ -469,6 +470,27 @@
                 Get it on Google Play
             </a>
             <p class="text-gray-300 mt-6">Free tier included • Android on Google Play</p>
+        </div>
+    </section>
+
+    <!-- iOS Waitlist -->
+    <section id="ios-waitlist" class="py-20 bg-white">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">Coming to iPhone</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                The Android app is live now. The iOS version is in development — join the waitlist and we'll email you the day it launches.
+            </p>
+            <form id="ios-waitlist-form" class="flex flex-col sm:flex-row gap-3 justify-center" novalidate>
+                <input type="email" name="email" id="ios-waitlist-email" required placeholder="you@example.com"
+                       class="w-full sm:flex-1 px-5 py-4 rounded-lg border-2 border-gray-200 focus:border-keystone-600 focus:outline-none text-lg min-h-[48px]">
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+                       style="position:absolute;left:-9999px;" class="opacity-0 h-0 w-0">
+                <button type="submit" class="bg-keystone-600 hover:bg-keystone-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition min-h-[48px]">
+                    Notify Me
+                </button>
+            </form>
+            <p id="ios-waitlist-msg" class="mt-4 text-gray-600" role="status" aria-live="polite"></p>
+            <p class="mt-2 text-sm text-gray-500">Prefer email? Write to us: <a class="text-keystone-600 hover:underline" href="mailto:support@keystonedigitalcorp.com?subject=iOS%20Waitlist">support@keystonedigitalcorp.com</a></p>
         </div>
     </section>
 
@@ -502,6 +524,48 @@
             </div>
         </div>
     </footer>
+    <!-- iOS waitlist form -->
+    <script>
+    (function () {
+        var form = document.getElementById('ios-waitlist-form');
+        if (!form) return;
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var msg = document.getElementById('ios-waitlist-msg');
+            var email = (document.getElementById('ios-waitlist-email').value || '').trim();
+            var btn = form.querySelector('button[type="submit"]');
+            var API = 'https://homebeacon-backend-production.up.railway.app/api/leads';
+            msg.className = 'mt-4 text-gray-600';
+            msg.textContent = 'Sending…';
+            if (btn) btn.disabled = true;
+            fetch(API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: email,
+                    source: 'hb-website',
+                    website: (form.querySelector('input[name="website"]') || {}).value || ''
+                })
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+                if (d && d.ok) {
+                    msg.className = 'mt-4 text-keystone-700 font-semibold';
+                    msg.textContent = d.message || "You're on the list — we'll email you when iOS launches.";
+                    form.reset();
+                } else {
+                    msg.className = 'mt-4 text-red-600';
+                    msg.textContent = (d && d.error) || "Something went wrong. Email support@keystonedigitalcorp.com and we'll add you manually.";
+                }
+            })
+            .catch(function () {
+                msg.className = 'mt-4 text-red-600';
+                msg.textContent = "Network hiccup — please try again, or email support@keystonedigitalcorp.com and we'll add you manually.";
+            })
+            .finally(function () { if (btn) btn.disabled = false; });
+        });
+    })();
+    </script>
     <!-- HomeBeacon print QR attribution: ?src=... -> Play Store utm params -->
     <script>
     (function () {
